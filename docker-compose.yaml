@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pg_ingesta_python
+    environment:
+      POSTGRES_USER: ingesta_user
+      POSTGRES_PASSWORD: ingesta_password
+      POSTGRES_DB: ingesta_db
+    ports:
+      - "5436:5432"
+    volumes:
+      - ingesta_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ingesta_user -d ingesta_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  ingesta_pg_data:
